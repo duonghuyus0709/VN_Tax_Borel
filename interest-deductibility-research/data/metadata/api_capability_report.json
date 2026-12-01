@@ -1,0 +1,253 @@
+{
+  "generated_at": "2026-12-01T06:24:29+00:00",
+  "phase": "1-2 discovery",
+  "authentication": {
+    "checked_at": "2026-12-01T06:24:29+00:00",
+    "sdk_version": "0.1.73",
+    "credentials_present": true,
+    "login_ok": true,
+    "error": null,
+    "entitlement": {
+      "service_type": "FiinGroup.FiinQuant",
+      "list_package": "FiinQuant.Premium",
+      "list_feature": "",
+      "role": "CUSTOMER",
+      "start_date": "16/11/2026",
+      "end_date": "30/11/2026",
+      "hitcount_permonth": "0",
+      "comgroup_limit": "",
+      "ticker_limit": "",
+      "timerange_limit": "0",
+      "datarange_limit": "0",
+      "per_minute": "0",
+      "per_hour": "0",
+      "per_day": "0",
+      "per_month": "0",
+      "enabled": "True",
+      "exp": 1796109870,
+      "list_api": [
+        "FTMA/MarketInDepth/GetLatestIndices",
+        "FXMA/EquityTrading/PriceStatistic/GetInvestorByMultiOrgan",
+        "FXMA/EquityTrading/PriceStatistic/ProprieataryByMultiOrgan",
+        "FXMA/MarketInDepth/GetContributionByGroupCode",
+        "FXMA/MarketInDepth/valuation/GetValuation",
+        "FXMA/TradingData/GetTradingDataByMultiEntities",
+        "FXMA/TradingData/GetTradingDataByMultiOrganization",
+        "FXMA/TradingData/GetTradingDataBySingleEntity",
+        "FXMA/TradingData/GetTradingDataBySingleOrganization",
+        "FXMA/TradingData/GetTradingDataIntradayByMultiEntities",
+        "FXMA/TradingData/GetTradingDataIntradayByMultiOrganization",
+        "FXMA/TradingData/GetTradingDataIntradayBySingleEntity",
+        "FXMA/TradingData/GetTradingDataIntradayBySingleOrganization",
+        "FXPF/Corporate/GetFRRatioByMultiOrganization",
+        "FXPF/Corporate/GetFRRatioByPeriod",
+        "FXPF/Corporate/GetFRRatioBySingleOrganization",
+        "FXPF/Corporate/GetFRRatioDailyBySingleOrganization",
+        "FXPF/Corporate/GetFinancialDataIncomeStatement",
+        "FXPF/Corporate/GetFinancialDataRatio",
+        "FXPJ/MasterData/GetOrganizationsByGroupCodeAndIcbCode",
+        "FXPJ/MasterData/GetOrganizationsByIcb",
+        "FXPJ/MasterData/GetWorkingDays",
+        "FXSE/Screening",
+        "FXSE/Screening/GetFinancialStatementIndicators",
+        "FXSE/Screening/GetRatioIndicators",
+        "FXSE/Screening/GetTypeInterims",
+        "FXSE/Sector/FinancialAnalysis/NonBank/NonfinancialCompany",
+        "GetFreefloatMarketCapLimit",
+        "GetIndicatorBuSd",
+        "GetIndicatorForeign",
+        "GetMappingObjects",
+        "GetStockChartData",
+        "GetStockChartDataUnAdjust",
+        "GetTickerByGroup"
+      ],
+      "service_end_date_iso": "2026-11-30",
+      "service_active": false
+    }
+  },
+  "sdk": {
+    "sdk_version": "0.1.73",
+    "package_exports": [
+      "BarDataUpdate",
+      "BasicInfor",
+      "BidAsk",
+      "BidAskData",
+      "Fetch_Trading_Data",
+      "FiinQuant",
+      "FiinQuantConnector",
+      "FiinSession",
+      "FundamentalAnalysis",
+      "GetDataPoint",
+      "MarketBreadth",
+      "MarketDepth",
+      "MoneyFlow",
+      "OrderBook",
+      "Pattern",
+      "PriceStatistics",
+      "RRG",
+      "RealTimeData",
+      "Rebalance",
+      "StockScreening",
+      "TickerList",
+      "Trading_Data_Stream",
+      "config",
+      "connector",
+      "core",
+      "data_class",
+      "helper",
+      "ta"
+    ],
+    "session_methods": {
+      "BasicInfor": "(self, tickers)",
+      "BidAsk": "(self, tickers: list[str] | str, callback: <built-in function callable>)",
+      "Fetch_Trading_Data": "(self, realtime: bool, tickers: list[str] | str, fields: list, adjusted: bool | None = True, period: int | None = None, by: str = '1m', from_date: str | datetime.datetime | None = None, to_date: str | datetime.datetime | None = None, callback: <built-in function callable> = None, wait_for_full_timeFrame: bool = False, lasted: bool | None = None)",
+      "FiinIndicator": "(self)",
+      "FiinQuantConnector": "(self, broker: str, username: str, password: str, smart_otp: bool = False)",
+      "FindDateCorrelation": "(self)",
+      "FundamentalAnalysis": "(self)",
+      "GetDataPoint": "(self, ticker: str, field: str, by: str, candle_index: int, adjusted: bool | None = True)",
+      "MarketBreadth": "(self)",
+      "MarketDepth": "(self)",
+      "MoneyFlow": "(self)",
+      "OrderBook": "(self)",
+      "Pattern": "(self)",
+      "PriceStatistics": "(self)",
+      "RRG": "(self, tickers: str | List[str], benchmark: str, by: str = '1d', from_date: str | None = None, to_date: str | None = None, period: int | None = None)",
+      "Rebalance": "(self)",
+      "SimilarChart": "(self)",
+      "StockScreening": "(self)",
+      "TickerList": "(self, ticker: str | List[str] = None, tickers: List[str] | str | None = None)",
+      "Trading_Data_Stream": "(self, tickers: list[str] | str, callback: <built-in function callable>)",
+      "login": "(self)"
+    },
+    "source_obfuscated": true,
+    "note": "Module bodies are zlib/base64 exec-obfuscated; signatures come from runtime inspect and the shipped .pyi stubs.",
+    "FundamentalAnalysis_runtime": {
+      "access_token_func": "()",
+      "get_ratios": "(tickers: list[str] | str, years: list, quarters: list | None = None, type: Literal['consolidated', 'separate'] = 'consolidated', fields: list | None = None) -> list[dict]",
+      "highest_package": "<unavailable: 'FiinQuant.Premium' is not a callable object>",
+      "income_statement_url": "<unavailable: 'https://apigw.fiingroup.vn/FXPF/Corporate/GetFinancialDataIncomeStatement' is not a callable object>",
+      "mapping_url": "<unavailable: 'https://fiinquant.fiintrade.vn/Master/GetMappingObjects' is not a callable object>",
+      "package_list": "<unavailable: ['FiinQuant.Premium'] is not a callable object>",
+      "ratio_map": "<unavailable: {'RT0230': {'indicator': 'Tier1Capital', 'parent': 'CapitalAdequacyComponent'}, 'RT0231': {'indicator': 'Tier2Capital', 'parent': 'CapitalAdequacyComponent'}, 'RT0232': {'indicator': 'RiskweightedAssets', 'parent': 'CapitalAdequacyComponent'}, 'RT0244': {'indicator': 'Tier1CapitalAsPercentageOfRiskWeightedAssets', 'parent': 'CapitalAdequacyComponent'}, 'RT0245': {'indicator': 'Tier2CapitalAsPercentageOfRiskWeightedAssets', 'parent': 'CapitalAdequacyComponent'}, 'NB219': {'indicator': 'CAR', 'parent': 'CapitalAdequacyComponent'}, 'RT0248': {'indicator': 'ShareholdersEquityAsPercentageOfTotalAssets', 'parent': 'CapitalAdequacyComponent'}, 'RT0249': {'indicator': 'Tier1CapitalToTotalAssets', 'parent': 'CapitalAdequacyComponent'}, 'RT0233': {'indicator': 'LoanLossProvisionsCalculatedAsPercentageOfPreProvisionIncome', 'parent': 'AssetQualityComponent'}, 'RT0234': {'indicator': 'LoanLossReservesCalculatedasPercentageOfGrossLoans', 'parent': 'AssetQualityComponent'}, 'RT0235': {'indicator': 'ProblemLoansAndLeasesAsPercentageOfShareholdersEquityAndLoanLossReserves', 'parent': 'AssetQualityComponent'}, 'RT0236': {'indicator': 'ProblemLoansAndLeasesCalculatedAsPercentageOfGrossLoans', 'parent': 'AssetQualityComponent'}, 'RT0237': {'indicator': 'LoanLossReservesToNPLs', 'parent': 'AssetQualityComponent'}, 'RT0238': {'indicator': 'LoanLossProvisionsCalculatedAsPercentageOfGrossLoansToCustomer', 'parent': 'AssetQualityComponent'}, 'RT0239': {'indicator': 'ProvisionChargesToLoans', 'parent': 'AssetQualityComponent'}, 'RT0240': {'indicator': 'VAMCBondToTotalLoans', 'parent': 'AssetQualityComponent'}, 'RT0241': {'indicator': 'TermDepositToCustomerDeposit', 'parent': 'AssetQualityComponent'}, 'RT0295': {'indicator': 'CASARatio', 'parent': 'AssetQualityComponent'}, 'RT0250': {'indicator': 'NetInterestIncomeToIncome', 'parent': 'EfficiencyComponent'}, 'RT0251': {'indicator': 'NonInterestIncomeToNetInterestIncome', 'parent': 'EfficiencyComponent'}, 'RT0319': {'indicator': 'NFItoTOI', 'parent': 'EfficiencyComponent'}, 'RT0252': {'indicator': 'CostToIncomeRatio', 'parent': 'EfficiencyComponent'}, 'RT0253': {'indicator': 'OperatingExpenseAsPercentageOfNetInterestIncome', 'parent': 'EfficiencyComponent'}, 'RT0254': {'indicator': 'InterestAndSimilarIncome', 'parent': 'EfficiencyComponent'}, 'RT0255': {'indicator': 'FeesAndCommissionIncome', 'parent': 'EfficiencyComponent'}, 'RT0256': {'indicator': 'OtherIncome', 'parent': 'EfficiencyComponent'}, 'RT0257': {'indicator': 'DividendsIncome', 'parent': 'EfficiencyComponent'}, 'RT0258': {'indicator': 'InterestAndSimilarExpenses', 'parent': 'EfficiencyComponent'}, 'RT0259': {'indicator': 'FeesAndCommissionExpenses', 'parent': 'EfficiencyComponent'}, 'RT0260': {'indicator': 'GeneralAndAdministrativeExpenses', 'parent': 'EfficiencyComponent'}, 'RT0261': {'indicator': 'OtherExpenses', 'parent': 'EfficiencyComponent'}, 'RT0280': {'indicator': 'TotalEarningAssets', 'parent': 'LiquidityAndAssetsComponent'}, 'RT0262': {'indicator': 'EarningAssetsToTotalAssetsRatio', 'parent': 'LiquidityAndAssetsComponent'}, 'RT0263': {'indicator': 'LiquidAssetToTotalDeposit', 'parent': 'LiquidityAndAssetsComponent'}, 'RT0264': {'indicator': 'LiquidAssetsAsPercentageOfTotalAssets', 'parent': 'LiquidityAndAssetsComponent'}, 'RT0265': {'indicator': 'TotalDepositToTotalAssets', 'parent': 'LiquidityAndAssetsComponent'}, 'RT0266': {'indicator': 'LoanToTotalAssetsRatio', 'parent': 'LiquidityAndAssetsComponent'}, 'RT0267': {'indicator': 'LDRPercentage', 'parent': 'LiquidityAndAssetsComponent'}, 'RT0268': {'indicator': 'TotalDepositToTotalEquity', 'parent': 'LiquidityAndAssetsComponent'}, 'RT0269': {'indicator': 'DebtCategoryGroup3ToGrossLoanToCustomer', 'parent': 'LiquidityAndAssetsComponent'}, 'RT0270': {'indicator': 'DebtCategoryGroup3ToTotalEquity', 'parent': 'LiquidityAndAssetsComponent'}, 'RT0271': {'indicator': 'DebtCategoryGroup2ToGrossLoanToCustomer', 'parent': 'LiquidityAndAssetsComponent'}, 'RT0272': {'indicator': 'DebtCategoryGroup2ToTotalEquity', 'parent': 'LiquidityAndAssetsComponent'}, 'RT0273': {'indicator': 'LoanImpairmantChargeAndOtherCreditProvisionToDebtCategoryGroup3', 'parent': 'LiquidityAndAssetsComponent'}, 'RT0274': {'indicator': 'LoanImpairmantChargeAndOtherCreditProvisionToDebtCategoryGroup2', 'parent': 'LiquidityAndAssetsComponent'}, 'RT0275': {'indicator': 'CoreDepositsAsPercentageOfTotalFunding', 'parent': 'LiquidityAndAssetsComponent'}, 'RT0276': {'indicator': 'TotalLoanToTotalEquity', 'parent': 'LiquidityAndAssetsComponent'}, 'RT0318': {'indicator': 'STFundingToMLTLoans', 'parent': 'LiquidityAndAssetsComponent'}, 'RT0278': {'indicator': 'MarketFundsMinusLiquidAssetsAsPercentageOfTotalAssets', 'parent': 'LiquidityAndAssetsComponent'}, 'RT0279': {'indicator': 'AverageLoanInterest', 'parent': 'ProfitabilityComponent'}, 'RT0283': {'indicator': 'InterestSpread', 'parent': 'ProfitabilityComponent'}, 'RT0284': {'indicator': 'OperationExpenseToEarningAssets', 'parent': 'ProfitabilityComponent'}, 'RT0285': {'indicator': 'NIM', 'parent': 'ProfitabilityComponent'}, 'RT0286': {'indicator': 'AverageYieldOnEarningAssets', 'parent': 'ProfitabilityComponent'}, 'RT0287': {'indicator': 'AverageCostOfFinancing', 'parent': 'ProfitabilityComponent'}, 'RT0288': {'indicator': 'PreprovisionROA', 'parent': 'ProfitabilityComponent'}, 'RT0289': {'indicator': 'NetIncomeAfterTaxBeforeUnusualItemsAsPercentageOfAverageTotalAssets', 'parent': 'ProfitabilityComponent'}, 'RT0290': {'indicator': 'NetIncomeAfterTaxBeforeUnusualItemsAsPercentageOfAverageShareholdersEquity', 'parent': 'ProfitabilityComponent'}, 'RT0291': {'indicator': 'NetIncomeAsPercentageOfAverageRiskWeightedAssets', 'parent': 'ProfitabilityComponent'}, 'RT0293': {'indicator': 'Pre-ProvisionIncomeAsPercentageOfAverageRiskWeightedAssets', 'parent': 'ProfitabilityComponent'}, 'RT0294': {'indicator': 'PreprovisionROE', 'parent': 'ProfitabilityComponent'}, 'RT0296': {'indicator': 'AverageLoansGrowthPercentageYoY', 'parent': 'GrowthComponent'}, 'RT0297': {'indicator': 'AverageDepositGrowthPercentageYoY', 'parent': 'GrowthComponent'}, 'RT0298': {'indicator': 'OperatingexpenseGrowthPercentageYoY', 'parent': 'GrowthComponent'}, 'RT0299': {'indicator': 'PreprovisionIncomeGrowthPercentageYoY', 'parent': 'GrowthComponent'}, 'RT0300': {'indicator': 'InterestincomeGrowthPercentageYoY', 'parent': 'GrowthComponent'}, 'RT0301': {'indicator': 'Non-InterestincomeGrowthPercentageYoY', 'parent': 'GrowthComponent'}, 'RT0302': {'indicator': 'TOIGrowthPercentageYoY', 'parent': 'GrowthComponent'}, 'RT0320': {'indicator': 'CreditGrowthPercentageYoY', 'parent': 'GrowthComponent'}, 'RT0002': {'indicator': 'CurrentAssetTurnover', 'parent': 'ActivityRatio'}, 'RT0003': {'indicator': 'TotalAssetTurnover', 'parent': 'ActivityRatio'}, 'RT0004': {'indicator': 'EquityTurnover', 'parent': 'ActivityRatio'}, 'RT0005': {'indicator': 'WorkingCapitalTurnover', 'parent': 'ActivityRatio'}, 'RT0006': {'indicator': 'FixedAssetTurnover', 'parent': 'ActivityRatio'}, 'NS307': {'indicator': 'MarginLendingToOwnerEquity', 'parent': 'ActivityRatio'}, 'RT0016': {'indicator': 'DailyCashExpenditures', 'parent': 'LiquidityRatio'}, 'RT0017': {'indicator': 'DefensiveIntervalRatio', 'parent': 'LiquidityRatio'}, 'RT0019': {'indicator': 'QuickRatio', 'parent': 'LiquidityRatio'}, 'RT0020': {'indicator': 'CurrentRatio', 'parent': 'LiquidityRatio'}, 'RT0021': {'indicator': 'STDebtToCurrentAssetRatio', 'parent': 'SolvencyRatio'}, 'RT0022': {'indicator': 'STDebtToAssetsRatio', 'parent': 'SolvencyRatio'}, 'RT0023': {'indicator': 'STDebtToEquityRatio', 'parent': 'SolvencyRatio'}, 'RT0024': {'indicator': 'LTDebtToAssetsRatio', 'parent': 'SolvencyRatio'}, 'RT0025': {'indicator': 'LTDebtToEquityRatio', 'parent': 'SolvencyRatio'}, 'RT0026': {'indicator': 'DebtToAssetsRatio', 'parent': 'SolvencyRatio'}, 'RT0027': {'indicator': 'DebtToEquityRatio', 'parent': 'SolvencyRatio'}, 'RT0028': {'indicator': 'LiabilitiesSTtoCurrentAssetsRatio', 'parent': 'SolvencyRatio'}, 'RT0029': {'indicator': 'LiabilitiesSTtoAssetsRatio', 'parent': 'SolvencyRatio'}, 'RT0030': {'indicator': 'LiabilitiesSTtoEquityRatio', 'parent': 'SolvencyRatio'}, 'RT0031': {'indicator': 'LiabilitiesLTtoAssetsRatio', 'parent': 'SolvencyRatio'}, 'RT0032': {'indicator': 'LiabilitiesLTtoEquityRatio', 'parent': 'SolvencyRatio'}, 'RT0033': {'indicator': 'LiabilitiesToAssetsRatio', 'parent': 'SolvencyRatio'}, 'RT0034': {'indicator': 'LiabilitiesToEquityRatio', 'parent': 'SolvencyRatio'}, 'RT0035': {'indicator': 'FinancialLeverageRatio', 'parent': 'SolvencyRatio'}, 'RT0036': {'indicator': 'FinancialLeverageRatioAverage', 'parent': 'SolvencyRatio'}, 'RT0037': {'indicator': 'DebtToEBITDA', 'parent': 'SolvencyRatio'}, 'RT0038': {'indicator': 'DebtToEBIT', 'parent': 'SolvencyRatio'}, 'RT0039': {'indicator': 'DebtToIncome', 'parent': 'SolvencyRatio'}, 'RT0041': {'indicator': 'NetDebtToEquityRatio', 'parent': 'SolvencyRatio'}, 'RT0042': {'indicator': 'EBITToShorttermDebt', 'parent': 'SolvencyRatio'}, 'RT0044': {'indicator': 'EBITInterestCoverage', 'parent': 'SolvencyRatio'}, 'RT0045': {'indicator': 'AssetsCoverage', 'parent': 'SolvencyRatio'}, 'RT0046': {'indicator': 'EBITDAInterestCoverage', 'parent': 'SolvencyRatio'}, 'RT0047': {'indicator': 'CashInterestCoverage', 'parent': 'SolvencyRatio'}, 'RT0050': {'indicator': 'GrossProfitMargin', 'parent': 'ProfitabilityRatio'}, 'RT0326': {'indicator': 'BrokerageMargin', 'parent': 'ProfitabilityRatio'}, 'RT0051': {'indicator': 'EBITDAMargin', 'parent': 'ProfitabilityRatio'}, 'RT0052': {'indicator': 'EBITMargin', 'parent': 'ProfitabilityRatio'}, 'RT0053': {'indicator': 'PretaxMargin', 'parent': 'ProfitabilityRatio'}, 'RT0054': {'indicator': 'NetProfitMargin', 'parent': 'ProfitabilityRatio'}, 'RT0059': {'indicator': 'ROA', 'parent': 'ProfitabilityRatio'}, 'RT0060': {'indicator': 'ROE', 'parent': 'ProfitabilityRatio'}, 'RT0061': {'indicator': 'ROCE', 'parent': 'ProfitabilityRatio'}, 'RT0062': {'indicator': 'ReturnOnTotalCapital', 'parent': 'ProfitabilityRatio'}, 'RT0064': {'indicator': 'ROIC', 'parent': 'ProfitabilityRatio'}, 'RT0065': {'indicator': 'TaxBurden', 'parent': 'ProfitabilityRatio'}, 'RT0066': {'indicator': 'InterestAndTaxBurden', 'parent': 'ProfitabilityRatio'}, 'RT0067': {'indicator': 'EffectiveTaxRate', 'parent': 'ProfitabilityRatio'}, 'RT0072': {'indicator': 'CashflowToRevenue', 'parent': 'CashflowRatio'}, 'RT0073': {'indicator': 'CashflowToOperatingincome', 'parent': 'CashflowRatio'}, 'RT0074': {'indicator': 'CashReturnOnAssets', 'parent': 'CashflowRatio'}, 'RT0075': {'indicator': 'CFOtoLiabilities', 'parent': 'CashflowRatio'}, 'RT0076': {'indicator': 'CashTeturnOnDebt', 'parent': 'CashflowRatio'}, 'RT0077': {'indicator': 'CFOtoNetDebts', 'parent': 'CashflowRatio'}, 'RT0078': {'indicator': 'CashReturnOnEquity', 'parent': 'CashflowRatio'}, 'RT0083': {'indicator': 'FreeCashflowToRevenue', 'parent': 'CashflowRatio'}, 'RT0084': {'indicator': 'FreeCashflowToOperatingIncome', 'parent': 'CashflowRatio'}, 'RT0085': {'indicator': 'FreeCashflowOnAssets', 'parent': 'CashflowRatio'}, 'RT0086': {'indicator': 'FreeOperatingCashflowToDebt', 'parent': 'CashflowRatio'}, 'RT0087': {'indicator': 'FCFtoNetDebts', 'parent': 'CashflowRatio'}, 'RT0088': {'indicator': 'FreeCashflowOnEquity', 'parent': 'CashflowRatio'}, 'RT0093': {'indicator': 'FFOcToDebt', 'parent': 'CashflowRatio'}, 'RT0094': {'indicator': 'InterestCoverage', 'parent': 'CashflowRatio'}, 'RT0323': {'indicator': 'MarginLendingGrowthPercentageYoY', 'parent': 'Growth'}, 'RT0156': {'indicator': 'NetRevenueGrowthYoY', 'parent': 'Growth'}, 'RT0157': {'indicator': 'GrossProfitGrowthYoY', 'parent': 'Growth'}, 'RT0158': {'indicator': 'EBITDAgrowthYoY', 'parent': 'Growth'}, 'RT0159': {'indicator': 'EBITgrowthYoY', 'parent': 'Growth'}, 'RT0160': {'indicator': 'EBTgrowthYoY', 'parent': 'Growth'}, 'RT0161': {'indicator': 'IncomeGrowthYoY', 'parent': 'Growth'}, 'RT0162': {'indicator': 'InterestExpenseGrowthYoY', 'parent': 'Growth'}, 'RT0163': {'indicator': 'ReceivableGrowthYoY', 'parent': 'Growth'}, 'RT0164': {'indicator': 'NetInventoryGrowthYoY', 'parent': 'Growth'}, 'RT0165': {'indicator': 'ShorttermBorrowingGrowthYoY', 'parent': 'Growth'}, 'RT0166': {'indicator': 'LongtermBorrowingGrowthYoY', 'parent': 'Growth'}, 'RT0167': {'indicator': 'SGAexpenseGrowthYoY', 'parent': 'Growth'}, 'RT0168': {'indicator': 'NetDebtGrowthYoY', 'parent': 'Growth'}, 'RT0172': {'indicator': 'AssetGrowthYoY', 'parent': 'Growth'}, 'RT0173': {'indicator': 'EquityGrowthYoY', 'parent': 'Growth'}, 'RT0174': {'indicator': 'OwnerEquityGrowthYoY', 'parent': 'Growth'}, 'RT0169': {'indicator': 'CapexGrowthYoY', 'parent': 'Growth'}, 'RT0170': {'indicator': 'CFOgrowthYoY', 'parent': 'Growth'}, 'RT0171': {'indicator': 'FCFgrowthYoY', 'parent': 'Growth'}, 'RT0175': {'indicator': 'GrossProfitMarginGrowth', 'parent': 'Growth'}, 'RT0176': {'indicator': 'EBITDAmarginGrowth', 'parent': 'Growth'}, 'RT0177': {'indicator': 'EBITmarginGrowth', 'parent': 'Growth'}, 'RT0178': {'indicator': 'PretaxMarginGrowth', 'parent': 'Growth'}, 'RT0179': {'indicator': 'NetProfitMarginGrowth', 'parent': 'Growth'}, 'RT0184': {'indicator': 'ROAgrowth', 'parent': 'Growth'}, 'RT0185': {'indicator': 'OperationIncomeReturnOnTotalCapitalGrowth', 'parent': 'Growth'}, 'RT0186': {'indicator': 'ReturnOnTotalCapitalGrowth', 'parent': 'Growth'}, 'RT0187': {'indicator': 'ROCEgrowth', 'parent': 'Growth'}, 'RT0189': {'indicator': 'ROEgrowth', 'parent': 'Growth'}, 'RT0190': {'indicator': 'ROICgrowth', 'parent': 'Growth'}, 'RT0191': {'indicator': 'EffectiveTaxRateGrowth', 'parent': 'Growth'}, 'RTD0005': {'indicator': 'MarketCap', 'parent': 'ValuationRatios'}, 'RTD0006': {'indicator': 'EV', 'parent': 'ValuationRatios'}, 'RTD0007': {'indicator': 'BookValuePerShare', 'parent': 'ValuationRatios'}, 'RTD0008': {'indicator': 'SalesPerShare', 'parent': 'ValuationRatios'}, 'RTD0009': {'indicator': 'OperatingEPS', 'parent': 'ValuationRatios'}, 'RTD0010': {'indicator': 'EBITDAperShare', 'parent': 'ValuationRatios'}, 'RTD0011': {'indicator': 'BasicEPS', 'parent': 'ValuationRatios'}, 'RTD0012': {'indicator': 'DilutedEPS', 'parent': 'ValuationRatios'}, 'RTD0013': {'indicator': 'FreeCashflowPerShare', 'parent': 'ValuationRatios'}, 'RTD0014': {'indicator': 'FCFEperShare', 'parent': 'ValuationRatios'}, 'RTD0015': {'indicator': 'FCFFperShare', 'parent': 'ValuationRatios'}, 'RTD0016': {'indicator': 'CFOperShare', 'parent': 'ValuationRatios'}, 'RTD0017': {'indicator': 'CashflowPerShare', 'parent': 'ValuationRatios'}, 'RTD0019': {'indicator': 'PriceToBook', 'parent': 'ValuationRatios'}, 'RTD0020': {'indicator': 'PriceToTangibleAssets', 'parent': 'ValuationRatios'}, 'RTD0021': {'indicator': 'EVtoInvestedCapital', 'parent': 'ValuationRatios'}, 'RTD0022': {'indicator': 'PriceToEarning', 'parent': 'ValuationRatios'}, 'RTD0023': {'indicator': 'PriceToEarningDiluted', 'parent': 'ValuationRatios'}, 'RTD0024': {'indicator': 'PriceToEarningOperating', 'parent': 'ValuationRatios'}, 'RTD0025': {'indicator': 'PriceToSales', 'parent': 'ValuationRatios'}, 'RTD0026': {'indicator': 'EVtoRevenue', 'parent': 'ValuationRatios'}, 'RTD0027': {'indicator': 'EVtoEBITDA', 'parent': 'ValuationRatios'}, 'RTD0028': {'indicator': 'EVtoEBIT', 'parent': 'ValuationRatios'}, 'RTD0029': {'indicator': 'EVtoEBITDAnotIncludeCAPEX', 'parent': 'ValuationRatios'}, 'RTD0030': {'indicator': 'EVtoNetIncome', 'parent': 'ValuationRatios'}, 'RTD0031': {'indicator': 'EVtoOperatingIncome', 'parent': 'ValuationRatios'}, 'RTD0032': {'indicator': 'PEG', 'parent': 'ValuationRatios'}, 'RTD0033': {'indicator': 'PriceToCashFlow', 'parent': 'ValuationRatios'}, 'RTD0034': {'indicator': 'PriceToCFO', 'parent': 'ValuationRatios'}, 'RTD0035': {'indicator': 'PriceToFreeCashflow', 'parent': 'ValuationRatios'}, 'RTD0036': {'indicator': 'PriceToFCFF', 'parent': 'ValuationRatios'}, 'RTD0037': {'indicator': 'PriceToFreeCashflowToEquity', 'parent': 'ValuationRatios'}, 'RTD0039': {'indicator': 'EVtoCFO', 'parent': 'ValuationRatios'}, 'RTD0041': {'indicator': 'EVtoFreecashFlowToEquity', 'parent': 'ValuationRatios'}, 'RTD0042': {'indicator': 'EVtoFCFF', 'parent': 'ValuationRatios'}, 'RTD0043': {'indicator': 'RetentionRate', 'parent': 'ValuationRatios'}, 'RTD0044': {'indicator': 'DividendsPerShare', 'parent': 'ValuationRatios'}, 'RTD0045': {'indicator': 'DividendYield', 'parent': 'ValuationRatios'}, 'RTD0046': {'indicator': 'DividendPayoutRatio', 'parent': 'ValuationRatios'}, 'RTD0047': {'indicator': 'SustainableGrowthRate', 'parent': 'ValuationRatios'}, 'RT0007': {'indicator': 'CAPEXtoSales', 'parent': 'ActivityRatio'}, 'RT0008': {'indicator': 'ReceivablesTurnover', 'parent': 'ActivityRatio'}, 'RT0009': {'indicator': 'DaysOfSalesOutstanding', 'parent': 'ActivityRatio'}, 'RT0010': {'indicator': 'InventoryTurnover', 'parent': 'ActivityRatio'}, 'RT0011': {'indicator': 'DaysOfInventoryOnHand', 'parent': 'ActivityRatio'}, 'RT0012': {'indicator': 'PayablesTurnover', 'parent': 'ActivityRatio'}, 'RT0013': {'indicator': 'NumberOfDaysOfPayables', 'parent': 'ActivityRatio'}, 'RT0014': {'indicator': 'OperatingCycle', 'parent': 'ActivityRatio'}, 'RT0015': {'indicator': 'CashConversionCycle', 'parent': 'ActivityRatio'}, 'RT0055': {'indicator': 'GrossProfitROA', 'parent': 'ProfitabilityRatio'}, 'RT0056': {'indicator': 'EBITDAROA', 'parent': 'ProfitabilityRatio'}, 'RT0057': {'indicator': 'EBITROA', 'parent': 'ProfitabilityRatio'}, 'RT0058': {'indicator': 'EBTROA', 'parent': 'ProfitabilityRatio'}, 'RT0063': {'indicator': 'EBITROE', 'parent': 'ProfitabilityRatio'}, 'RT0338': {'indicator': 'ClaimRatio', 'parent': 'ActivityRatio'}, 'RT0339': {'indicator': 'CombinedRatio', 'parent': 'ActivityRatio'}, 'RT0018': {'indicator': 'CashRatio', 'parent': 'LiquidityRatio'}, 'RT0089': {'indicator': 'ReinvestmentToFreeCashflow', 'parent': 'CashflowRatio'}, 'RT0090': {'indicator': 'DebtpaymentToFreeCashflow', 'parent': 'CashflowRatio'}, 'RT0091': {'indicator': 'DividendPaymentToFreeCashflow', 'parent': 'CashflowRatio'}, 'RT0092': {'indicator': 'InvestingAndFinancingToFreeCashflow', 'parent': 'CashflowRatio'}, 'RT0329': {'indicator': 'GrossWrittenPremiumGrowthPercentageYoY', 'parent': 'Growth'}, 'RT0332': {'indicator': 'LifeInsuranceGrowthPercentageYoY', 'parent': 'Growth'}, 'RT0335': {'indicator': 'NonLifeInsuranceGrowthPercentageYoY', 'parent': 'Growth'}, 'RT0277': {'indicator': 'LoansToDepositRatio', 'parent': 'LiquidityAndAssetsComponent'}} is not a callable object>",
+      "ratios_url": "<unavailable: 'https://apigw.fiingroup.vn/FXPF/Corporate/GetFinancialDataRatio' is not a callable object>",
+      "ticker_org": "<unavailable: {} is not a callable object>",
+      "token": "<unavailable: 'eyJhbGciOiJSUzI1NiIsImtpZCI6IjRDOEQ4N0IxNjQ3QkQ3NzdFRDM3RUUyMzBDQkYzRDZFNUMxNjU2RTEiLCJ0eXAiOiJKV1QiLCJ4NXQiOiJUSTJIc1dSNzEzZnROLTRqREw4OWJsd1dWdUUifQ.eyJuYmYiOjE3OTYxMDYyNzAsImV4cCI6MTc5NjEwOTg3MCwiaXNzIjoiaHR0cHM6Ly9hdXRoLmZpaW5ncm91cC52biIsImF1ZCI6WyJodHRwczovL2F1dGguZmlpbmdyb3VwLnZuL3Jlc291cmNlcyIsIkZpaW5Hcm91cC5GaWluUXVhbnQiXSwiY2xpZW50X2lkIjoiRmlpbkdyb3VwLkZpaW5RdWFudC5DbGllbnQiLCJzdWIiOiI0MjE3NDMiLCJhdXRoX3RpbWUiOjE3OTYxMDYyNzAsImlkcCI6ImxvY2FsIiwidXNlcl9pZCI6IjQyMTc0MyIsInVzZXJfbmFtZSI6IjI1MjgwMTA2OTlAc3R1ZGVudC5oY211cy5lZHUudm4iLCJuYW1lIjoiIiwiZ2l2ZW5fbmFtZSI6Ikh1eSIsImZhbWlseV9uYW1lIjoixJBpbmgiLCJtaWRkbGVfbmFtZSI6IiIsImVtYWlsIjoiMjUyODAxMDY5OUBzdHVkZW50LmhjbXVzLmVkdS52biIsInNlcnZpY2VfdHlwZSI6IkZpaW5Hcm91cC5GaWluUXVhbnQiLCJsaXN0X3BhY2thZ2UiOiJGaWluUXVhbnQuUHJlbWl1bSIsImxpc3RfZmVhdHVyZSI6IiIsImxpc3RfYXBpIjoiSDRzSUFBQUFBQUFBQzUxVTdYTGlNQXg4b2M3a0dTQ1FEamZseWhEdTQ2OXdYS29ta1gyeTBobmYwNThjQ0VNaExYQy9Fa3U3M3BVc3U5Z3NKOWtTdUxheW9KbjE4cG85V25rQ3NVRURGUm9iSG9yZmlwbi82VkRpaHFGQzJtVXIxa3dwSUJnRVRhSXM2RjBwanFkeDJUV0N6N3dEdW9HNVl1Y1pMUWh3dktSZUdNc2RDZU8yRTNRMGpZL3NPcCs3eW82aDM2SHBWTVZSNHYwY0Zudmt3Y3hNWlZQMlpIbndNQ2RCd2FIMnEvRGVNdjY5VWFIVXY4YjJFdkZXOUQwS0MrMFJWQkR2ck9XTTluK0s5OVIyempwVFhCVlo3dGc3MW1GTXpBSUp5Q0EwZTY1eGJUOUh0clVrMStEcnRPa1lhTjFueGt2K0ZMeXlqSzc2Q25GYlFYdjBETEQ1dEFmZmRLcURXQjdhZDVvUEp6ZGdRdFhDYkE5MzRScExrV09vWDQ3ci9taGltcFZ5bnBXR3JTVU5uUzAvdFBkNEJ2MXpBZm9FaEJINE9tbC9pZGhFYjNVaXRMWHRrTFpHc2RsUmFVTFF4SUFoKzY2WEg2aE8zNWNobWJ2V0E4V0haRTEzZldrY3lQNUJ5TUUvWVl1U1VrY0gwNjZzUGdRS3h4WjNsR0pMOEY1TlBXL2YxRUJJa1ZLY3FmTlhZRW05dW96OG9FbjExb1ZlWW9PbXR2b005a2Z6RHd6L0dJeGZCUUFBIiwicm9sZSI6IkNVU1RPTUVSIiwiZ3JvdXBfbmFtZSI6IkluZGl2aWR1YWwiLCJzdGFydF9kYXRlIjoiMTYvMTEvMjAyNiIsImVuZF9kYXRlIjoiMzAvMTEvMjAyNiIsImhpdGNvdW50X3Blcm1vbnRoIjoiMCIsImNvbWdyb3VwX2xpbWl0IjoiIiwidGlja2VyX2xpbWl0IjoiIiwidGltZXJhbmdlX2xpbWl0IjoiMCIsImRhdGFyYW5nZV9saW1pdCI6IjAiLCJwZXJfbWludXRlIjoiMCIsInBlcl9ob3VyIjoiMCIsInBlcl9kYXkiOiIwIiwicGVyX21vbnRoIjoiMCIsImVuYWJsZWQiOiJUcnVlIiwibGFzdF9hdHRlbXB0IjoiMDEvMTIvMjAyNiAxOjA3OjI3IENIIiwibGFzdF9hdHRlbXB0X3N0YXR1cyI6IlNVQ0NFU1MiLCJzY29wZSI6WyJvcGVuaWQiLCJGaWluR3JvdXAuRmlpblF1YW50Il0sImFtciI6WyJjdXN0b20iXX0.dgY0aLN3PoRiN6WnHlO41ELs2HFmZbMGjlOLD6ikFbS8nGNzo9LADGV3xbc7w3q-uOy1T8J2RziySYMcfFYiQy6jkoQ6RBp3Fg6D_r0QLR6Af1wwjC5hrnPgJLMjWo22FC2XkMj8RBiWBt3M1UDAIr9lfgkM_dPwtOh3RKvHrklQUYrzfZt_XMtfZ2kOIJ78ASaSflxkZJFd_O9_UCVCMhqdFHZd-HPP77VX-mqM1A5PZNzfatslHqmPNTt8eiywY1jMBiHBQH_VuMy9ktcv0ccp9CFki5bfrtv0W6ZPhu920Hh-jXmafbfefOZQHz75gTSigI_-QHmzntqCWOQEQQ' is not a callable object>",
+      "url": "<unavailable: 'https://apigw.fiingroup.vn/FQBV/' is not a callable object>",
+      "valid_fields": "<unavailable: ['RT0156', 'RT0160', 'RT0175', 'RT0179', 'RT0052', 'RT0060', 'RT0064', 'RT0059', 'RTD0022', 'RTD0019', 'RTD0011', 'RT0034', 'RT0300', 'RT0285', 'RT0297', 'RT0296', 'RTD0007', 'RT0267', 'RT0236', 'RT0237'] is not a callable object>",
+      "valid_number_of_years": "<unavailable: 5 is not a callable object>"
+    },
+    "runtime_method_check": {
+      "FundamentalAnalysis.get_financial_statement": false,
+      "FundamentalAnalysis.get_ratios": true,
+      "note": "The shipped .pyi stub and docs declare get_financial_statement; the runtime object of v0.1.73 may not expose it."
+    }
+  },
+  "probes": {
+    "tickerlist_VNINDEX": {
+      "request": {
+        "fn": "TickerList",
+        "ticker": "VNINDEX"
+      },
+      "status": "auth_error",
+      "http_status": null,
+      "error": "Service has expired.",
+      "attempts": 1
+    },
+    "basicinfo": {
+      "request": {
+        "fn": "BasicInfor",
+        "tickers": [
+          "HPG",
+          "VNM",
+          "FPT",
+          "ROS",
+          "FLC"
+        ]
+      },
+      "status": "auth_error",
+      "http_status": 401,
+      "error": "401 Client Error: Unauthorized for url: https://apigw.fiingroup.vn/FXPJ/MasterData/GetOrganizationsByGroupCodeAndIcbCode",
+      "attempts": 1
+    },
+    "fs_full_annual_separate": {
+      "request": {
+        "fn": "get_financial_statement",
+        "tickers": [
+          "HPG",
+          "VNM",
+          "FPT"
+        ],
+        "statement": "full",
+        "years": [
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "type": "separate"
+      },
+      "status": "sdk_interface_error",
+      "http_status": null,
+      "error": "AttributeError(\"'FundamentalAnalysis' object has no attribute 'get_financial_statement'\")",
+      "attempts": 1
+    },
+    "ratios_annual_consolidated": {
+      "request": {
+        "fn": "get_ratios",
+        "tickers": [
+          "HPG",
+          "VNM",
+          "FPT"
+        ],
+        "years": [
+          2016,
+          2024
+        ],
+        "type": "consolidated"
+      },
+      "status": "auth_error",
+      "http_status": null,
+      "error": "sdk_printed: Your package FiinQuant.Premium can't access data for [2016, 2024] 2013,2019. You can only access from 2021 to present\nError fetching ratios for VNM: Service has expired.\nError fetching ratios for HPG: Service has expired.\nError fetching ratios for FPT: Service has expired.",
+      "attempts": 1
+    },
+    "trading_daily_adjTrue": {
+      "request": {
+        "fn": "Fetch_Trading_Data",
+        "realtime": false,
+        "tickers": [
+          "HPG"
+        ],
+        "fields": [
+          "open",
+          "high",
+          "low",
+          "close",
+          "volume",
+          "value"
+        ],
+        "adjusted": true,
+        "by": "1d",
+        "from_date": "2005-01-01",
+        "to_date": "2013-03-31"
+      },
+      "status": "auth_error",
+      "http_status": null,
+      "error": "sdk_printed: Fetching data, it may take a while. Please wait...\nPermission error: Service has expired.",
+      "attempts": 1
+    }
+  },
+  "probe_scope": "minimal: service expired per token end_date"
+}

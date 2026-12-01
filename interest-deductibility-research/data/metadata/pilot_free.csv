@@ -1,0 +1,21 @@
+ticker,group,selection,exchange_verified
+HPG,pilot10,user-specified,
+FPT,pilot10,user-specified,
+VNM,pilot10,user-specified,
+REE,pilot10,user-specified,
+GMD,pilot10,user-specified,
+VCG,pilot10,user-specified,
+PVD,pilot10,user-specified,
+KBC,pilot10,user-specified,
+DGC,pilot10,user-specified,
+BMP,pilot10,user-specified,
+BCG,delisted,HOSE delisting register (stocks delisted 2026),HOSE (until delisting)
+TCD,delisted,HOSE delisting register (stocks delisted 2026),HOSE (until delisting)
+VNE,delisted,HOSE delisting register (stocks delisted 2026),HOSE (until delisting)
+VAF,delisted,HOSE delisting register (stocks delisted 2026),HOSE (until delisting)
+HVX,delisted,HOSE delisting register (stocks delisted 2026),HOSE (until delisting)
+LBE,not_on_current_hose_register,first 5 of seeded permutation (20170501) of VN500 non-financial tickers absent from the HOSE listed register (register may be truncated at 360 rows),
+TDT,not_on_current_hose_register,first 5 of seeded permutation (20170501) of VN500 non-financial tickers absent from the HOSE listed register (register may be truncated at 360 rows),
+MIC,not_on_current_hose_register,first 5 of seeded permutation (20170501) of VN500 non-financial tickers absent from the HOSE listed register (register may be truncated at 360 rows),
+NFC,not_on_current_hose_register,first 5 of seeded permutation (20170501) of VN500 non-financial tickers absent from the HOSE listed register (register may be truncated at 360 rows),
+SD5,not_on_current_hose_register,first 5 of seeded permutation (20170501) of VN500 non-financial tickers absent from the HOSE listed register (register may be truncated at 360 rows),

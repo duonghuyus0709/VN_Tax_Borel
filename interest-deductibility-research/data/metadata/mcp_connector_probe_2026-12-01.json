@@ -1,0 +1,19 @@
+{
+  "probed_at": "2026-12-01",
+  "channel": "claude.ai FiinQuant MCP connector (not the researcher's local SDK login)",
+  "calls": [
+    {"tool": "get_financial_statements", "params": {"tickers": ["HPG"], "statement": "income_statement", "years": [2016], "type": "separate", "audited": true, "response_format": "raw"},
+     "status": "OK", "rows": 0, "warning": "PROVIDER_EMPTY_RESULT"},
+    {"tool": "get_financial_statements", "params": {"tickers": ["HPG"], "statement": "income_statement", "years": [2016, 2019, 2023], "type": "consolidated"},
+     "status": "NO_DATA", "missing_reason": "provider_row_missing"},
+    {"tool": "get_financial_statements", "params": {"tickers": ["HPG"], "statement": "income_statement", "years": [2016, 2019, 2023], "type": "separate"},
+     "status": "NO_DATA", "missing_reason": "provider_row_missing"},
+    {"tool": "get_financial_statements", "params": {"tickers": ["HPG"], "period_mode": "latest_available", "period_type": "year", "count": 12},
+     "status": "NO_DATA", "available_count": 0},
+    {"tool": "get_basic_info", "params": {"tickers": ["HPG", "VNM"]},
+     "status": "ERROR", "error_code": "PROVIDER_SERVICE_EXPIRED", "http_status": 401,
+     "message": "Provider service has expired; renew package/service access."}
+  ],
+  "interpretation": "The connector's provider entitlement has expired (HTTP 401). Empty statement results through this channel are an access failure, not evidence that the data do not exist. These results are excluded from all coverage statistics.",
+  "connector_hints_unverified": "Connector metadata mentioned provider node names such as net_sales, net_accounting_profit_loss_before_tax, net_profit_loss_after_tax. They are NOT used in the mapping until confirmed from the researcher's own SDK responses."
+}

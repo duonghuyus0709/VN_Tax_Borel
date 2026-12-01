@@ -1,0 +1,111 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Research Feasibility Report</title><style>
+body{background:#fff;color:#111;font-family:Georgia,'Times New Roman',serif;max-width:60rem;
+margin:2.5rem auto;padding:0 1rem;line-height:1.5;font-size:16px}
+h1{font-size:1.6rem;font-weight:normal;border-bottom:1px solid #000;padding-bottom:.3rem}
+h2{font-size:1.25rem;font-weight:normal;margin-top:2rem;border-bottom:1px solid #999}
+h3{font-size:1.05rem;font-weight:normal;font-style:italic}
+table{border-collapse:collapse;margin:1rem 0;font-size:.85rem;font-family:Helvetica,Arial,sans-serif}
+th,td{padding:.25rem .6rem;text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+thead th{border-top:1.5px solid #000;border-bottom:1px solid #000;font-weight:normal}
+tbody tr:last-child td{border-bottom:1.5px solid #000}
+p.note,caption{font-size:.85rem;color:#333;text-align:left}
+.meta{font-size:.85rem;color:#444}
+img{max-width:100%;margin:.5rem 0}
+code{font-size:.85rem}
+.tablewrap{overflow-x:auto}
+</style></head><body><h1>Research Feasibility Report</h1><p class='meta'>Tax Shields and Real Investment: Vietnam&#x27;s interest deductibility reform. Generated 2026-12-01T06:27:11+00:00.</p><p class='note'>All estimates in this report are feasibility diagnostics. They are not research findings and should not be interpreted causally.</p><h2>Verdict: NO-GO with the current data source</h2><p>No research panel exists: no financial-statement observation could be retrieved. Econometric feasibility (overlap, pre-trends, power) is therefore not assessed, and no statement is made about the research question itself.</p><h3>Evidence from the data-access audit</h3><div class='tablewrap'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>package</th>
+      <th>service_start</th>
+      <th>service_end</th>
+      <th>service_active_at_audit</th>
+      <th>get_financial_statement_in_runtime_sdk</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>FiinQuant.Premium</td>
+      <td>16/11/2026</td>
+      <td>30/11/2026</td>
+      <td>False</td>
+      <td>False</td>
+    </tr>
+  </tbody>
+</table></div><div class='tablewrap'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>probe</th>
+      <th>status</th>
+      <th>error</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>tickerlist_VNINDEX</td>
+      <td>auth_error</td>
+      <td>Service has expired.</td>
+    </tr>
+    <tr>
+      <td>basicinfo</td>
+      <td>auth_error</td>
+      <td>401 Client Error: Unauthorized for url: https://apigw.fiingroup.vn/FXPJ/MasterData/GetOrganizationsByGroupCodeAndIcbCode</td>
+    </tr>
+    <tr>
+      <td>fs_full_annual_separate</td>
+      <td>sdk_interface_error</td>
+      <td>AttributeError("'FundamentalAnalysis' object has no attribute 'get_financial_statement'")</td>
+    </tr>
+    <tr>
+      <td>ratios_annual_consolidated</td>
+      <td>auth_error</td>
+      <td>sdk_printed: Your package FiinQuant.Premium can't access data for [2016, 2024] 2013,2019. You can only access from 2021 to present\nError fetching ratios for VNM: Service has expired.\nError fetching ra</td>
+    </tr>
+    <tr>
+      <td>trading_daily_adjTrue</td>
+      <td>auth_error</td>
+      <td>sdk_printed: Fetching data, it may take a while. Please wait...\nPermission error: Service has expired.</td>
+    </tr>
+  </tbody>
+</table></div><p class='note'>Reform-level identifiability given this data source.</p><div class='tablewrap'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>reform</th>
+      <th>fiinquant_history_sufficient</th>
+      <th>post_years_observable_by_2026-12</th>
+      <th>scope_verifiable_from_public_data</th>
+      <th>overall</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ND20/2017 tightening (20% of EBITDA, gross interest)</td>
+      <td>no (package limited to 2021+)</td>
+      <td>9</td>
+      <td>no (tax filings confidential); FS-note proxy only</td>
+      <td>NOT IDENTIFIABLE with current data source</td>
+    </tr>
+    <tr>
+      <td>ND68/2020 relaxation (30%, net interest, carry-forward), retroactive to TY2019</td>
+      <td>no (package limited to 2021+)</td>
+      <td>7</td>
+      <td>no (tax filings confidential); FS-note proxy only</td>
+      <td>NOT IDENTIFIABLE with current data source</td>
+    </tr>
+    <tr>
+      <td>ND20/2025 amendment (bank loans excluded from RP definition), from TY2024</td>
+      <td>yes, if service renewed</td>
+      <td>2</td>
+      <td>no (tax filings confidential); FS-note proxy only</td>
+      <td>WEAK: too few post periods</td>
+    </tr>
+    <tr>
+      <td>CIT Law 67/2025 + ND320/2025; ND255/2026 (TY2025-2026)</td>
+      <td>yes, if service renewed</td>
+      <td>1</td>
+      <td>no (tax filings confidential); FS-note proxy only</td>
+      <td>WEAK: too few post periods</td>
+    </tr>
+  </tbody>
+</table></div><p>The provider states that package FiinQuant.Premium can only access data from 2021 onward. The 2017 and 2019/2020 reforms require 2014-2018 baselines, so this package cannot support the core design even after renewal. The verdict refers to the data source, not to the research idea. Options: (a) a FiinGroup product/tier with full history (to be confirmed with FiinGroup: info@fiinquant.vn); (b) audited FS collected from public disclosures (see treatment_identification_assessment.html); (c) an alternative licensed database with 2013+ separate statements.</p></body></html>

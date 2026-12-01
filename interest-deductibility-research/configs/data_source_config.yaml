@@ -1,0 +1,44 @@
+# Provider access settings. FiinGroup does not publish rate limits in the docs
+# (checked docs.fiinquant.vn, 2026-12-01). Defaults are deliberately conservative:
+# strictly sequential requests with a minimum interval. Raise only after the
+# provider confirms the limit for this account.
+provider: FiinQuantX
+sdk_version_expected: "0.1.73"
+install_index: "https://fiinquant.github.io/fiinquantx/simple"
+
+throttle:
+  max_concurrency: 1            # never parallelise vendor calls
+  min_interval_seconds: 1.5     # pause between consecutive calls
+  tickers_per_call: 20          # batch size for multi-ticker endpoints
+
+retry:
+  max_attempts: 5
+  base_delay_seconds: 2.0
+  max_delay_seconds: 120.0
+  jitter_seconds: 1.0
+  # HTTP status codes that are never retried (permission / auth problems)
+  no_retry_status: [400, 401, 403, 404]
+  # status codes that trigger the longer rate-limit back-off
+  rate_limit_status: [429]
+  rate_limit_delay_seconds: 60.0
+
+endpoints:
+  financial_statement:
+    sdk: "client.FundamentalAnalysis().get_financial_statement"
+    # verified from FiinQuantX/core/FundamentalAnalysis.pyi (v0.1.73):
+    # (tickers, statement, years, type, audited=None, quarters=None, fields=None)
+    statements: [balancesheet, incomestatement, cashflow]
+    types: [separate, consolidated]
+  ratios:
+    sdk: "client.FundamentalAnalysis().get_ratios"
+    # (tickers, years, quarters=None, type='consolidated', fields=None)
+  basic_info:
+    sdk: "client.BasicInfor(tickers).get"
+  ticker_list:
+    sdk: "client.TickerList(ticker=...)"
+    candidate_universe_codes: [VNINDEX, HNXINDEX, UPCOMINDEX]
+  trading_data:
+    sdk: "client.Fetch_Trading_Data(...).get_data"
+    # stub: by in {1m,5m,15m,30m,1h,2h,4h,1d}; we fetch 1d and resample to month-end
+    by: "1d"
+    fields: [open, high, low, close, volume, value]

@@ -1,0 +1,9 @@
+[project]
+name = "interest-deductibility-research"
+version = "0.1.0"
+description = "Data pipeline for: Tax Shields and Real Investment - Quasi-Experimental Evidence from Vietnam's Interest Deductibility Reform"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

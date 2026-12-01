@@ -1,0 +1,114 @@
+variable,group,reason,alternative_source,evidence_required
+gross_revenue,income_statement,not_yet_discovered (no provider response catalogued),FS line item (VAS code 01),
+revenue_deductions,income_statement,not_yet_discovered (no provider response catalogued),FS line item (VAS code 02),
+net_revenue,income_statement,not_yet_discovered (no provider response catalogued),FS line item (VAS code 10),
+cogs,income_statement,not_yet_discovered (no provider response catalogued),FS line item (VAS code 11),
+gross_profit,income_statement,not_yet_discovered (no provider response catalogued),FS line item (VAS code 20),
+financial_income,income_statement,not_yet_discovered (no provider response catalogued),FS line item (VAS code 21),
+financial_expense,income_statement,not_yet_discovered (no provider response catalogued),FS line item (VAS code 22),
+interest_expense,income_statement,not_yet_discovered (no provider response catalogued),FS line item (VAS code 23),
+deposit_interest_income,income_statement,not_yet_discovered (no provider response catalogued),Notes: financial income breakdown (thuyết minh doanh thu hoạt động tài chính),
+lending_interest_income,income_statement,not_yet_discovered (no provider response catalogued),Notes: financial income breakdown,
+bond_interest_income,income_statement,not_yet_discovered (no provider response catalogued),Notes: financial income breakdown,
+selling_expense,income_statement,not_yet_discovered (no provider response catalogued),FS line item (VAS code 25),
+administrative_expense,income_statement,not_yet_discovered (no provider response catalogued),FS line item (VAS code 26),
+operating_profit,income_statement,not_yet_discovered (no provider response catalogued),FS line item (VAS code 30),
+other_income,income_statement,not_yet_discovered (no provider response catalogued),FS line item (VAS code 31),
+other_expense,income_statement,not_yet_discovered (no provider response catalogued),FS line item (VAS code 32),
+other_profit,income_statement,not_yet_discovered (no provider response catalogued),FS line item (VAS code 40),
+pretax_profit,income_statement,not_yet_discovered (no provider response catalogued),FS line item (VAS code 50),
+current_tax_expense,income_statement,not_yet_discovered (no provider response catalogued),FS line item (VAS code 51),
+deferred_tax_expense,income_statement,not_yet_discovered (no provider response catalogued),FS line item (VAS code 52),
+net_profit,income_statement,not_yet_discovered (no provider response catalogued),FS line item (VAS code 60),
+labor_expense,income_statement,not_yet_discovered (no provider response catalogued),Notes: production and business costs by element (chi phí sản xuất kinh doanh theo yếu tố),
+depreciation_expense,income_statement,not_yet_discovered (no provider response catalogued),Notes: costs by element,
+amortization_expense,income_statement,not_yet_discovered (no provider response catalogued),Notes: costs by element / intangible asset note,
+total_assets,balance_sheet,not_yet_discovered (no provider response catalogued),FS line item (VAS code 270),
+current_assets,balance_sheet,not_yet_discovered (no provider response catalogued),FS line item (VAS code 100),
+noncurrent_assets,balance_sheet,not_yet_discovered (no provider response catalogued),FS line item (VAS code 200),
+cash_equivalents,balance_sheet,not_yet_discovered (no provider response catalogued),FS line item (VAS code 110),
+short_term_investments,balance_sheet,not_yet_discovered (no provider response catalogued),FS line item (VAS code 120),
+short_term_receivables,balance_sheet,not_yet_discovered (no provider response catalogued),FS line item (VAS code 130),
+long_term_receivables,balance_sheet,not_yet_discovered (no provider response catalogued),FS line item (VAS code 210),
+inventories,balance_sheet,not_yet_discovered (no provider response catalogued),FS line item (VAS code 140),
+tangible_fixed_assets,balance_sheet,not_yet_discovered (no provider response catalogued),FS line item (VAS code 221),
+tangible_assets_gross,balance_sheet,not_yet_discovered (no provider response catalogued),FS line item (VAS code 222),
+accumulated_depreciation,balance_sheet,not_yet_discovered (no provider response catalogued),FS line item (VAS code 223),
+intangible_fixed_assets,balance_sheet,not_yet_discovered (no provider response catalogued),FS line item (VAS code 227),
+investment_property,balance_sheet,not_yet_discovered (no provider response catalogued),FS line item (VAS code 230),
+construction_in_progress,balance_sheet,not_yet_discovered (no provider response catalogued),FS line item (VAS code 242),
+long_term_investments,balance_sheet,not_yet_discovered (no provider response catalogued),FS line item (VAS code 250),
+total_liabilities,balance_sheet,not_yet_discovered (no provider response catalogued),FS line item (VAS code 300),
+current_liabilities,balance_sheet,not_yet_discovered (no provider response catalogued),FS line item (VAS code 310),
+noncurrent_liabilities,balance_sheet,not_yet_discovered (no provider response catalogued),FS line item (VAS code 330),
+short_term_borrowings,balance_sheet,not_yet_discovered (no provider response catalogued),FS line item (VAS code 320),
+long_term_borrowings,balance_sheet,not_yet_discovered (no provider response catalogued),FS line item (VAS code 338),
+short_term_lease_liabilities,balance_sheet,not_yet_discovered (no provider response catalogued),Notes: borrowings and finance lease liabilities,
+long_term_lease_liabilities,balance_sheet,not_yet_discovered (no provider response catalogued),Notes: borrowings and finance lease liabilities,
+corporate_bonds,balance_sheet,not_yet_discovered (no provider response catalogued),Notes: borrowings (bonds issued); HNX corporate bond disclosure portal,
+bank_borrowings,balance_sheet,not_yet_discovered (no provider response catalogued),Notes: borrowings by lender,
+trade_payables,balance_sheet,not_yet_discovered (no provider response catalogued),FS line item (VAS code 311),
+corporate_tax_payable,balance_sheet,not_yet_discovered (no provider response catalogued),Notes: taxes and amounts payable to the State,
+total_tax_payable,balance_sheet,not_yet_discovered (no provider response catalogued),FS line item (VAS code 313),
+deferred_tax_assets,balance_sheet,not_yet_discovered (no provider response catalogued),FS line item (VAS code 262),
+deferred_tax_liabilities,balance_sheet,not_yet_discovered (no provider response catalogued),FS line item (VAS code 341),
+total_equity,balance_sheet,not_yet_discovered (no provider response catalogued),FS line item (VAS code 400),
+retained_earnings,balance_sheet,not_yet_discovered (no provider response catalogued),FS line item (VAS code 421),
+contributed_capital,balance_sheet,not_yet_discovered (no provider response catalogued),FS line item (VAS code 411),
+operating_cash_flow,cash_flow,not_yet_discovered (no provider response catalogued),FS line item (VAS code 20),
+investing_cash_flow,cash_flow,not_yet_discovered (no provider response catalogued),FS line item (VAS code 30),
+financing_cash_flow,cash_flow,not_yet_discovered (no provider response catalogued),FS line item (VAS code 40),
+depreciation_amortization,cash_flow,not_yet_discovered (no provider response catalogued),FS line item (VAS code 02 (CF indirect)),
+interest_paid,cash_flow,not_yet_discovered (no provider response catalogued),FS line item (VAS code 04 (indirect: 14)),
+cash_tax_paid,cash_flow,not_yet_discovered (no provider response catalogued),FS line item (VAS code 15),
+capex_purchase,cash_flow,not_yet_discovered (no provider response catalogued),FS line item (VAS code 21),
+capex_disposal,cash_flow,not_yet_discovered (no provider response catalogued),FS line item (VAS code 22),
+loan_issuance,cash_flow,not_yet_discovered (no provider response catalogued),FS line item (VAS code 33),
+loan_repayment,cash_flow,not_yet_discovered (no provider response catalogued),FS line item (VAS code 34),
+lease_repayment,cash_flow,not_yet_discovered (no provider response catalogued),FS line item (VAS code 35),
+dividends_paid,cash_flow,not_yet_discovered (no provider response catalogued),FS line item (VAS code 36),
+equity_issuance,cash_flow,not_yet_discovered (no provider response catalogued),FS line item (VAS code 31),
+cash_interest_received,cash_flow,not_yet_discovered (no provider response catalogued),FS line item (VAS code 27),
+net_cash_change,cash_flow,not_yet_discovered (no provider response catalogued),FS line item (VAS code 50),
+accounting_related_party_flag,related_party_tax,no FiinQuantX endpoint (v0.1.73),FS note: related parties (VAS 26),financial_statement
+related_party_transaction_flag,related_party_tax,no FiinQuantX endpoint (v0.1.73),FS note: related-party transactions (VAS 26),financial_statement
+tax_related_party_flag,related_party_tax,no FiinQuantX endpoint (v0.1.73),Tax return Appendix I (Mau 01 ND20 / ND132) - confidential,tax_record
+related_party_borrowings,related_party_tax,no FiinQuantX endpoint (v0.1.73),FS note: balances with related parties,financial_statement
+related_party_lending,related_party_tax,no FiinQuantX endpoint (v0.1.73),FS note: balances with related parties,financial_statement
+related_party_interest_expense,related_party_tax,no FiinQuantX endpoint (v0.1.73),FS note: related-party transactions,financial_statement
+related_party_interest_income,related_party_tax,no FiinQuantX endpoint (v0.1.73),FS note: related-party transactions,financial_statement
+related_party_revenue,related_party_tax,no FiinQuantX endpoint (v0.1.73),FS note: related-party transactions,financial_statement
+related_party_purchase,related_party_tax,no FiinQuantX endpoint (v0.1.73),FS note: related-party transactions,financial_statement
+parent_company_borrowings,related_party_tax,no FiinQuantX endpoint (v0.1.73),FS note: related-party balances,financial_statement
+subsidiary_count,related_party_tax,no FiinQuantX endpoint (v0.1.73),FS note: corporate information / group structure; annual report,financial_statement
+guaranteed_debt,related_party_tax,no FiinQuantX endpoint (v0.1.73),FS note: borrowings (security/guarantee),financial_statement
+guarantee_provider,related_party_tax,no FiinQuantX endpoint (v0.1.73),FS note: borrowings,financial_statement
+tax_nondeductible_interest,related_party_tax,no FiinQuantX endpoint (v0.1.73),Tax return Appendix I / CIT finalisation; FS tax reconciliation note (partial),tax_record
+interest_carryforward,related_party_tax,no FiinQuantX endpoint (v0.1.73),Tax return Appendix I (post-ND68),tax_record
+taxable_income,related_party_tax,no FiinQuantX endpoint (v0.1.73),FS note: current CIT reconciliation,financial_statement
+statutory_tax_rate,related_party_tax,no FiinQuantX endpoint (v0.1.73),"FS note: CIT (applicable rate, incentives)",financial_statement
+tax_incentives,related_party_tax,no FiinQuantX endpoint (v0.1.73),FS note: CIT,financial_statement
+tax_loss_carryforward,related_party_tax,no FiinQuantX endpoint (v0.1.73),FS note: deferred tax / CIT,financial_statement
+retroactive_tax_refund,related_party_tax,no FiinQuantX endpoint (v0.1.73),FS 2020 note: prior-year CIT adjustment; tax authority decision,tax_record
+exempt_loan_amount,related_party_tax,no FiinQuantX endpoint (v0.1.73),"Tax return Appendix I (ODA, preferential government loans, etc.)",tax_record
+tax_adjustment_amount,related_party_tax,no FiinQuantX endpoint (v0.1.73),FS note: CIT reconciliation (non-deductible expenses),financial_statement
+established_date,company_master,not returned by BasicInfor (docs 1.9),Business registration (dangkykinhdoanh.gov.vn) / prospectus / annual report,
+listing_date,company_master,not returned by BasicInfor (docs 1.9),HOSE/HNX listing decisions,
+delisting_date,company_master,not returned by BasicInfor (docs 1.9),HOSE/HNX delisting decisions,
+listing_status,company_master,not returned by BasicInfor (docs 1.9),HOSE/HNX,
+province,company_master,not returned by BasicInfor (docs 1.9),Business registration,
+parent_company,company_master,not returned by BasicInfor (docs 1.9),FS note: corporate information,
+fiscal_year_end,company_master,not returned by BasicInfor (docs 1.9),FS note: accounting period,
+employee_count,company_master,not returned by BasicInfor (docs 1.9),Annual report / FS general information,
+state_ownership,ownership,no FiinQuantX endpoint (v0.1.73),"Annual/governance reports, exchange disclosures as of each fiscal year-end",
+foreign_ownership,ownership,no FiinQuantX endpoint (v0.1.73),"Annual/governance reports, exchange disclosures as of each fiscal year-end",
+institutional_ownership,ownership,no FiinQuantX endpoint (v0.1.73),"Annual/governance reports, exchange disclosures as of each fiscal year-end",
+largest_shareholder_pct,ownership,no FiinQuantX endpoint (v0.1.73),"Annual/governance reports, exchange disclosures as of each fiscal year-end",
+parent_ownership_pct,ownership,no FiinQuantX endpoint (v0.1.73),"Annual/governance reports, exchange disclosures as of each fiscal year-end",
+top5_shareholders_pct,ownership,no FiinQuantX endpoint (v0.1.73),"Annual/governance reports, exchange disclosures as of each fiscal year-end",
+ultimate_owner,ownership,no FiinQuantX endpoint (v0.1.73),"Annual/governance reports, exchange disclosures as of each fiscal year-end",
+business_group_flag,ownership,no FiinQuantX endpoint (v0.1.73),"Annual/governance reports, exchange disclosures as of each fiscal year-end",
+auditor_name,ownership,no FiinQuantX endpoint (v0.1.73),"Annual/governance reports, exchange disclosures as of each fiscal year-end",
+audit_opinion,ownership,no FiinQuantX endpoint (v0.1.73),"Annual/governance reports, exchange disclosures as of each fiscal year-end",
+export_revenue,ownership,no FiinQuantX endpoint (v0.1.73),"Annual/governance reports, exchange disclosures as of each fiscal year-end",
+shares_outstanding,market,"not a documented Fetch_Trading_Data field; proxy = contributed_capital / 10,000 VND",Ratio endpoint if catalogued; VSD/exchange listing data,

@@ -1,0 +1,120 @@
+# Canonical variable specification.
+#
+# IMPORTANT: this file contains NO provider field codes. The `api_path` of each
+# variable is resolved from real API responses by src/discover_financial_items.py,
+# written to data/metadata/financial_item_mapping.csv with status=proposed, and
+# must be set to status=confirmed by a researcher after checking the provider
+# label against the VAS statement template (Circular 200/2014/TT-BTC).
+#
+# Fields:
+#   statement   : balancesheet | incomestatement | cashflow | ratio | master | market | manual
+#   nature      : flow (period amount; YTD differencing allowed) | stock (point-in-time)
+#   sign        : expected provider sign. positive | negative_outflow | either
+#   include     : tokens that must all appear in the flattened provider path (lower-case)
+#   any_of      : at least one of these tokens must appear (optional)
+#   exclude     : tokens that disqualify a path
+#   vas_code    : line code in the VAS (TT200) template, used for manual verification
+#   source_if_missing : where to collect it if the SDK does not provide it
+
+income_statement:
+  gross_revenue:          {nature: flow, sign: positive, include: [sales], any_of: [gross, revenue], exclude: [net, deduction, cost, financial], vas_code: "01"}
+  revenue_deductions:     {nature: flow, sign: either, include: [deduction], vas_code: "02"}
+  net_revenue:            {nature: flow, sign: positive, include: [net, sales], exclude: [cost, profit, financial], vas_code: "10"}
+  cogs:                   {nature: flow, sign: either, include: [cost], any_of: [goods, sold, sales], exclude: [financial, selling], vas_code: "11"}
+  gross_profit:           {nature: flow, sign: either, include: [gross, profit], vas_code: "20"}
+  financial_income:       {nature: flow, sign: positive, include: [financial], any_of: [income, revenue], exclude: [expense, interest], vas_code: "21"}
+  financial_expense:      {nature: flow, sign: either, include: [financial, expense], exclude: [interest, income], vas_code: "22"}
+  interest_expense:       {nature: flow, sign: either, include: [interest, expense], exclude: [income, paid, net], vas_code: "23", note: "VAS 'of which: interest expense' under financial expense"}
+  deposit_interest_income: {nature: flow, sign: positive, include: [deposit, interest], source_if_missing: "Notes: financial income breakdown (thuyết minh doanh thu hoạt động tài chính)"}
+  lending_interest_income: {nature: flow, sign: positive, include: [interest], any_of: [lending, loan], exclude: [expense, deposit], source_if_missing: "Notes: financial income breakdown"}
+  bond_interest_income:   {nature: flow, sign: positive, include: [bond, interest], source_if_missing: "Notes: financial income breakdown"}
+  selling_expense:        {nature: flow, sign: either, include: [selling, expense], vas_code: "25"}
+  administrative_expense: {nature: flow, sign: either, include: [administ], any_of: [expense, general], vas_code: "26"}
+  operating_profit:       {nature: flow, sign: either, include: [operating], any_of: [profit, business], exclude: [other, cash], vas_code: "30", note: "Loi nhuan thuan tu hoat dong kinh doanh"}
+  other_income:           {nature: flow, sign: positive, include: [other, income], exclude: [comprehensive, financial], vas_code: "31"}
+  other_expense:          {nature: flow, sign: either, include: [other, expense], exclude: [financial], vas_code: "32"}
+  other_profit:           {nature: flow, sign: either, include: [other], any_of: [profit, loss], exclude: [income, expense], vas_code: "40"}
+  pretax_profit:          {nature: flow, sign: either, include: [before, tax], any_of: [profit, accounting], vas_code: "50"}
+  current_tax_expense:    {nature: flow, sign: either, include: [current], any_of: [tax, cit], exclude: [deferred, asset, liabil, payable], vas_code: "51"}
+  deferred_tax_expense:   {nature: flow, sign: either, include: [deferred], any_of: [tax, cit], exclude: [asset, liabil], vas_code: "52"}
+  net_profit:             {nature: flow, sign: either, include: [after, tax], any_of: [profit, net], exclude: [minority, parent, non_controlling], vas_code: "60"}
+  labor_expense:          {nature: flow, sign: either, include: [labo], any_of: [cost, expense], source_if_missing: "Notes: production and business costs by element (chi phí sản xuất kinh doanh theo yếu tố)"}
+  depreciation_expense:   {nature: flow, sign: either, include: [depreciation], exclude: [accumulated, amortization], source_if_missing: "Notes: costs by element"}
+  amortization_expense:   {nature: flow, sign: either, include: [amorti], exclude: [depreciation, accumulated], source_if_missing: "Notes: costs by element / intangible asset note"}
+
+balance_sheet:
+  total_assets:           {nature: stock, sign: positive, include: [total, assets], exclude: [current, long, non], vas_code: "270"}
+  current_assets:         {nature: stock, sign: positive, include: [current, assets], exclude: [non, other, total_assets], vas_code: "100"}
+  noncurrent_assets:      {nature: stock, sign: positive, include: [assets], any_of: [long_term, non_current, noncurrent], exclude: [other, current_assets], vas_code: "200"}
+  cash_equivalents:       {nature: stock, sign: positive, include: [cash], any_of: [equivalent], exclude: [flow, paid, received], vas_code: "110"}
+  short_term_investments: {nature: stock, sign: positive, include: [short], any_of: [investment, financial], exclude: [receivable, borrow, loan], vas_code: "120"}
+  short_term_receivables: {nature: stock, sign: positive, include: [short, receivable], vas_code: "130"}
+  long_term_receivables:  {nature: stock, sign: positive, include: [long, receivable], vas_code: "210"}
+  inventories:            {nature: stock, sign: positive, include: [inventor], exclude: [provision, change], vas_code: "140"}
+  tangible_fixed_assets:  {nature: stock, sign: positive, include: [tangible], exclude: [intangible, cost, depreciation, historical], vas_code: "221"}
+  tangible_assets_gross:  {nature: stock, sign: positive, include: [tangible], any_of: [cost, historical, gross], exclude: [intangible, depreciation], vas_code: "222"}
+  accumulated_depreciation: {nature: stock, sign: either, include: [accumulated, depreciation], any_of: [tangible], exclude: [intangible], vas_code: "223", note: "presented negative in VAS"}
+  intangible_fixed_assets: {nature: stock, sign: positive, include: [intangible], exclude: [cost, amorti, historical], vas_code: "227"}
+  investment_property:    {nature: stock, sign: positive, include: [investment, propert], exclude: [cost, depreciation], vas_code: "230"}
+  construction_in_progress: {nature: stock, sign: positive, include: [construction], any_of: [progress], vas_code: "242"}
+  long_term_investments:  {nature: stock, sign: positive, include: [long], any_of: [investment, financial], exclude: [receivable, borrow, loan, prepa], vas_code: "250"}
+  total_liabilities:      {nature: stock, sign: positive, include: [liabilities], exclude: [current, long, short, deferred, other, equity, and], vas_code: "300"}
+  current_liabilities:    {nature: stock, sign: positive, include: [liabilities], any_of: [current, short_term], exclude: [non, long, other, deferred], vas_code: "310"}
+  noncurrent_liabilities: {nature: stock, sign: positive, include: [liabilities], any_of: [long_term, non_current, noncurrent], exclude: [other, deferred], vas_code: "330"}
+  short_term_borrowings:  {nature: stock, sign: positive, include: [short], any_of: [borrowing, loan, debt], exclude: [receivable, lending, investment], vas_code: "320"}
+  long_term_borrowings:   {nature: stock, sign: positive, include: [long], any_of: [borrowing, loan, debt], exclude: [receivable, lending, investment], vas_code: "338"}
+  short_term_lease_liabilities: {nature: stock, sign: positive, include: [short, lease], source_if_missing: "Notes: borrowings and finance lease liabilities"}
+  long_term_lease_liabilities:  {nature: stock, sign: positive, include: [long, lease], source_if_missing: "Notes: borrowings and finance lease liabilities"}
+  corporate_bonds:        {nature: stock, sign: positive, include: [bond], exclude: [interest, income, investment], source_if_missing: "Notes: borrowings (bonds issued); HNX corporate bond disclosure portal"}
+  bank_borrowings:        {nature: stock, sign: positive, include: [bank, loan], exclude: [deposit], source_if_missing: "Notes: borrowings by lender"}
+  trade_payables:         {nature: stock, sign: positive, include: [payable], any_of: [supplier, seller, trade], exclude: [long], vas_code: "311"}
+  corporate_tax_payable:  {nature: stock, sign: positive, include: [income, tax, payable], exclude: [deferred], source_if_missing: "Notes: taxes and amounts payable to the State"}
+  total_tax_payable:      {nature: stock, sign: positive, include: [tax], any_of: [state, budget, payable], exclude: [deferred, income_tax, corporate], vas_code: "313"}
+  deferred_tax_assets:    {nature: stock, sign: positive, include: [deferred, tax, asset], vas_code: "262"}
+  deferred_tax_liabilities: {nature: stock, sign: positive, include: [deferred, tax, liabil], vas_code: "341"}
+  total_equity:           {nature: stock, sign: either, include: [equity], any_of: [owner, total, shareholder], exclude: [liabilities_and, and_equity, minority, non_controlling, capital], vas_code: "400"}
+  retained_earnings:      {nature: stock, sign: either, include: [undistributed], any_of: [earnings, profit], vas_code: "421"}
+  contributed_capital:    {nature: stock, sign: positive, include: [capital], any_of: [contributed, paid, charter, owner], exclude: [surplus, other, working], vas_code: "411"}
+
+cash_flow:
+  operating_cash_flow:    {nature: flow, sign: either, include: [net, cash], any_of: [operating], exclude: [investing, financing], vas_code: "20"}
+  investing_cash_flow:    {nature: flow, sign: either, include: [net, cash], any_of: [investing], vas_code: "30"}
+  financing_cash_flow:    {nature: flow, sign: either, include: [net, cash], any_of: [financing], vas_code: "40"}
+  depreciation_amortization: {nature: flow, sign: positive, include: [depreciation], vas_code: "02 (CF indirect)"}
+  interest_paid:          {nature: flow, sign: negative_outflow, include: [interest], any_of: [paid, payment], exclude: [received, income], vas_code: "04 (indirect: 14)"}
+  cash_tax_paid:          {nature: flow, sign: negative_outflow, include: [tax], any_of: [paid, payment], exclude: [interest, deferred], vas_code: "15"}
+  capex_purchase:         {nature: flow, sign: negative_outflow, include: [fixed, assets], any_of: [purchase, acquisition, construct], exclude: [proceed, disposal, sale], vas_code: "21"}
+  capex_disposal:         {nature: flow, sign: positive, include: [fixed, assets], any_of: [disposal, proceed, liquidation, sale], exclude: [purchase, acquisition], vas_code: "22"}
+  loan_issuance:          {nature: flow, sign: positive, include: [borrow], any_of: [proceed, received, from], exclude: [repay, principal], vas_code: "33"}
+  loan_repayment:         {nature: flow, sign: negative_outflow, include: [repay], any_of: [borrow, loan, principal], exclude: [lease], vas_code: "34"}
+  lease_repayment:        {nature: flow, sign: negative_outflow, include: [lease], any_of: [repay, principal, payment], vas_code: "35"}
+  dividends_paid:         {nature: flow, sign: negative_outflow, include: [dividend], any_of: [paid, payment], vas_code: "36"}
+  equity_issuance:        {nature: flow, sign: positive, include: [issu], any_of: [share, stock, equity, capital], exclude: [bond, repurchase, buy_back], vas_code: "31"}
+  cash_interest_received: {nature: flow, sign: positive, include: [interest], any_of: [received, receipt], exclude: [paid], vas_code: "27"}
+  net_cash_change:        {nature: flow, sign: either, include: [net, cash], any_of: [increase, decrease, change], exclude: [operating, investing, financing], vas_code: "50"}
+
+# Variables not expected in standard statements. Collected only from documented
+# manual sources; never imputed. See src/fetch_related_party_data.py.
+related_party_tax:
+  accounting_related_party_flag:  {source_if_missing: "FS note: related parties (VAS 26)", evidence: financial_statement}
+  related_party_transaction_flag: {source_if_missing: "FS note: related-party transactions (VAS 26)", evidence: financial_statement}
+  tax_related_party_flag:         {source_if_missing: "Tax return Appendix I (Mau 01 ND20 / ND132) - confidential", evidence: tax_record}
+  related_party_borrowings:       {source_if_missing: "FS note: balances with related parties", evidence: financial_statement}
+  related_party_lending:          {source_if_missing: "FS note: balances with related parties", evidence: financial_statement}
+  related_party_interest_expense: {source_if_missing: "FS note: related-party transactions", evidence: financial_statement}
+  related_party_interest_income:  {source_if_missing: "FS note: related-party transactions", evidence: financial_statement}
+  related_party_revenue:          {source_if_missing: "FS note: related-party transactions", evidence: financial_statement}
+  related_party_purchase:         {source_if_missing: "FS note: related-party transactions", evidence: financial_statement}
+  parent_company_borrowings:      {source_if_missing: "FS note: related-party balances", evidence: financial_statement}
+  subsidiary_count:               {source_if_missing: "FS note: corporate information / group structure; annual report", evidence: financial_statement}
+  guaranteed_debt:                {source_if_missing: "FS note: borrowings (security/guarantee)", evidence: financial_statement}
+  guarantee_provider:             {source_if_missing: "FS note: borrowings", evidence: financial_statement}
+  tax_nondeductible_interest:     {source_if_missing: "Tax return Appendix I / CIT finalisation; FS tax reconciliation note (partial)", evidence: tax_record}
+  interest_carryforward:          {source_if_missing: "Tax return Appendix I (post-ND68)", evidence: tax_record}
+  taxable_income:                 {source_if_missing: "FS note: current CIT reconciliation", evidence: financial_statement}
+  statutory_tax_rate:             {source_if_missing: "FS note: CIT (applicable rate, incentives)", evidence: financial_statement}
+  tax_incentives:                 {source_if_missing: "FS note: CIT", evidence: financial_statement}
+  tax_loss_carryforward:          {source_if_missing: "FS note: deferred tax / CIT", evidence: financial_statement}
+  retroactive_tax_refund:         {source_if_missing: "FS 2020 note: prior-year CIT adjustment; tax authority decision", evidence: tax_record}
+  exempt_loan_amount:             {source_if_missing: "Tax return Appendix I (ODA, preferential government loans, etc.)", evidence: tax_record}
+  tax_adjustment_amount:          {source_if_missing: "FS note: CIT reconciliation (non-deductible expenses)", evidence: financial_statement}

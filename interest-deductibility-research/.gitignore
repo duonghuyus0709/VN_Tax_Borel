@@ -1,0 +1,24 @@
+# Credentials
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Licensed vendor data: FiinQuant data are subject to the FiinGroup licence and
+# must not be pushed to a public repository. Only metadata/reports are tracked.
+data/raw/**
+data/interim/**
+data/processed/**
+database/*.duckdb
+database/*.duckdb.wal
+!**/.gitkeep
+
+logs/*.log
+logs/*.jsonl
+.DS_Store

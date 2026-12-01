@@ -1,0 +1,88 @@
+study:
+  title: "Tax Shields and Real Investment: Quasi-Experimental Evidence from Vietnam's Interest Deductibility Reform"
+  annual_years: [2013, 2024]
+  quarterly_years: [2014, 2024]
+  market_start: "2013-01-01"
+  market_end: "2024-12-31"
+
+# Policy timing. Four distinct dates per reform: announcement, legal effect,
+# first tax period governed, and first period in which firms could realise the
+# benefit in cash. Sources: the decrees' own effectivity articles.
+# Dates marked VERIFY must be checked against the official gazette text
+# (vbpl.vn / thuvienphapluat.vn) before the paper is submitted.
+policy:
+  nd20_2017:
+    decree: "20/2017/ND-CP"
+    signed_date: "2017-02-24"
+    effective_date: "2017-05-01"
+    first_tax_year: 2017              # applies from tax period 2017
+    cap_pct: 0.20
+    interest_base: gross              # total interest expense
+    ebitda_def: "net profit from business activities + interest expense + D&A"
+    carryforward: false
+  nd68_2020:
+    decree: "68/2020/ND-CP"
+    signed_date: "2020-06-24"
+    effective_date: "2020-06-24"
+    first_tax_year: 2019              # retroactive to tax period 2019 (VERIFY clause wording)
+    cap_pct: 0.30
+    interest_base: net                # interest expense minus deposit & lending interest income
+    ebitda_def: "net profit from business activities + net interest expense + D&A"
+    carryforward: true                # non-deductible interest carried forward up to 5 years
+    carryforward_years: 5
+  nd132_2020:
+    decree: "132/2020/ND-CP"
+    signed_date: "2020-11-05"
+    effective_date: "2020-12-20"
+    first_tax_year: 2020              # VERIFY; retains 30% / net-interest framework
+
+event_study:
+  reference_period_2017: 2016        # omitted event-time for the 2017 shock (t = -1)
+  reference_period_2020: 2018        # omitted event-time for the relaxation (2019 is treated, retroactive)
+  window: [-4, 5]
+
+exposure:
+  # 2017 tightening must use only pre-2017 data.
+  tightening_2017_baselines:
+    main: [2016]
+    sensitivity: [[2015, 2016], [2014, 2016]]
+  # 2020 relaxation: main baseline 2017-2018; 2019 as sensitivity (retroactively covered
+  # by ND68 and possibly anticipated).
+  relaxation_2020_baselines:
+    main: [2017, 2018]
+    sensitivity: [[2018], [2019], [2016]]
+
+sample:
+  financial_icb_level1: ["Financials", "Tài chính", "Ngân hàng", "Banks", "Insurance", "Bảo hiểm", "Financial Services", "Dịch vụ tài chính"]
+  # Exclusions are applied in build_panel with a logged reason; collection keeps everything.
+  min_total_assets: 0
+
+winsorization:
+  # applied ONLY to the *_w versions written to research_panel_*_winsorized
+  enabled: true
+  lower: 0.01
+  upper: 0.99
+  by_year: true
+
+# Later reforms referenced in the research brief. Details below come from secondary
+# sources (law databases, Big-4 tax alerts) found 2026-12-01 and are UNVERIFIED until
+# checked against the official text.
+later_policy:
+  nd20_2025:
+    decree: "20/2025/ND-CP (amends 132/2020)"
+    signed_date: "2025-02-10"
+    effective_date: "2025-03-27"
+    first_tax_year: 2024
+    change: "certain direct bank loans no longer create a related-party relationship (amended Art. 5(2)(d)); new Appendix I forms; carry-forward transition rules"
+    status: UNVERIFIED
+    sources: ["https://luatvietnam.vn/thue/nghi-dinh-20-2025-nd-cp-sua-doi-bo-sung-mot-so-dieu-cua-nghi-dinh-132-2020-nd-cp-388624-d1.html",
+              "https://www.ey.com/vi_vn/technical/tax/tax-and-law-updates/tin-nhanh-thu-ve-gia-giao-dich-lien-ket-thang-2-nam-2025-nghi-dinh-20-2025-nd-cp"]
+  cit_law_67_2025:
+    law: "67/2025/QH15 Corporate Income Tax Law; implementing decree 320/2025/ND-CP (2025-12-15)"
+    effective_date: "2025-10-01"
+    first_tax_year: 2025
+    change: "interest-cap provisions not confirmed; 30% EBITDA threshold NOT found in sources checked"
+    status: UNVERIFIED
+  nd255_2026:
+    decree: "255/2026/ND-CP (reported to replace 20/2025 / 132/2020 framework)"
+    status: UNVERIFIED - effective date and content not checked
